@@ -47,16 +47,17 @@ dance() {
     A = "#%()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_abcdefghijklmnopqrstuvwxyz{|"; ink = " .+=*ox#%@"; n = 0
     for (i = 1; i <= 13; i++) RUN[substr(A, ++n, 1)] = sprintf("%" i "s", "")
     for (l = 1; l <= 9; l++) { s = ""; for (i = 1; i <= 8; i++) { s = s substr(ink, l + 1, 1); RUN[substr(A, ++n, 1)] = s } }
-    PW = 100; PH = 58; rows = h - 1; ph = rows; pw = int(ph * PW / PH * 1.7); if (pw > w * .55) pw = int(w * .55); if (w < 50) pw = w; if (ph > pw * PH / PW * .75) ph = int(pw * PH / PW * .75); if (ph < 1) ph = 1
+    PW = 100; PH = 58; rows = h - 1; ph = rows; pw = int(ph * PW / PH * 2.2); if (pw > w * .6) pw = int(w * .6); if (w < 50) pw = w; # squashed: as wide as fits, and less than half as tall as he really is
+    ph = int(pw * PH / PW * .3); if (ph > rows) ph = rows; if (ph < 1) ph = 1
     up = rows - ph; room = w - pw - 1; blank = sprintf("%" pw "s", ""); for (c = 0; c < pw; c++) X[c] = int((c + .5) * PW / pw) + 1; for (y = up; y < rows; y++) Y[y] = int((y - up + .5) * PH / ph) + 1; for (i = 0; i < rows; i++) T[i] = code() }
   { F[NR] = $0 }
   END { for (f = 1; ; f = f % NR + 1) {
       if (!(f in DONE)) { m = split(F[f], L, " "); DONE[f] = 1
         # split drops empty lines, so they are written as ~
         for (y = up; y < rows; y++) { s = L[Y[y]]; p = ""; if (Y[y] <= m && s != "~") { k = length(s); for (i = 1; i <= k; i++) p = p RUN[substr(s, i, 1)] } p = p sprintf("%" (PW - length(p) + 1) "s", ""); q = ""; for (c = 0; c < pw; c++) q = q substr(p, X[c], 1); P[f, y] = q } }
-      last = T[(top + rows - 1) % rows]; typed += 9 + r(8); if (typed >= length(last)) { T[top] = code(); top = (top + 1) % rows; typed = 0 }
+      last = T[(top + rows - 1) % rows]; typed += 45 + r(30); while (typed >= length(last)) { typed -= length(last) + 1; last = T[top] = code(); top = (top + 1) % rows }
       o = ""; for (y = 0; y < rows; y++) { o = o "\033[" y + 1 ";1H\033[92m" (y < up ? blank : P[f, y])
-        if (room > 4) { s = T[(top + y) % rows]; g = " \033[0;32m"; if (substr(s, 1, 1) == "!") { s = substr(s, 2); g = " \033[97;1m" } if (y == rows - 1) s = substr(s, 1, typed) "_"; o = o g substr(s, 1, room) "\033[0m\033[K" } }
+        if (room > 4) { s = T[(top + y) % rows]; g = " \033[0;32m"; if (substr(s, 1, 1) == "!") { s = substr(s, 2); g = " \033[97;1m" } if (y == rows - 1) s = substr(s, 1, typed < 0 ? 0 : typed) "_"; o = o g substr(s, 1, room) "\033[0m\033[K" } }
       printf "%s", o; fflush(); if (system("sleep 0.05")) exit } }' <<'DANCE'
 ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ 222*A 222)Cene[S< 222*uofT 222*vmh 222+ufn 222*mvneC 222(DSg[CB 222JC?CTK=C 221JC<DKCgngp 220D=H?D[)q 220]D;DB= 22/ne[%;CB= 22/mf(;CB=K 22/me);CB=C 222(;CB>K 222)B?C 222)CB?C 222)CB?C 222)BAC 222)BBC 222)AK%C?C 222*@K(@C 222*A)?C 222+?C)?S 222+?C*>C 222,>C*>K 222,?*>K 222,?C)>C 222-?*> 222-?C*C<C 222.?+E 222/? 2220> 2220=C 2220F 2221D
 ~ ~ ~ ~ ~ ~ ~ 222#e[%@C]em 222mf#;[f]S;Cfou 221ne%epf[C*y 22/un*uog[,xm 22-vn,umfn/q 22+wn-ofS(>evq 22+voe[@S]eSB[p 22+r[B?C?C[ 22/fCB>D> 222#BB 222%BA 222%CB@ 222(C;DB<C 222(CB@ 222(CB@ 222(CBA 222(FB? 222(FB@C 222)BB< 222)BB= 222)CBB< 222)CB)@ 222*AC*? 222*C@+? 222+@+C? 222+C@*@ 222,C?+? 222,C?+;C= 222,?C,G 222,@.DK 222,C? 222-@ 222-@ 222-@ 222.@ 222.@ 222/=C 222/C;D 222/KE
